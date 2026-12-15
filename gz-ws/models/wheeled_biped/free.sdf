@@ -1,0 +1,533 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="lab">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light type="directional" name="sun">
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.3 0.1 -1</direction>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <link name="ground">
+        <collision name="ground">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="biped">
+      <pose>0 0 0.274 0 0 0</pose>
+      <link name="base_link">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.01 0 0.033 0 0 0</pose>
+          <mass>1.15</mass>
+          <inertia>
+            <ixx>0.004034583333333333</ixx>
+            <iyy>0.006516666666666666</iyy>
+            <izz>0.006794583333333332</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/base_link.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.23 0.32 0.42 1</ambient>
+            <diffuse>0.23 0.32 0.42 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>0.01 0 0.033 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 0.15 0.14</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <link name="left_active">
+        <pose>-0.064952 0.095 0.0375 0 0 0</pose>
+        <inertial>
+          <pose>-0.014 0 -0.036 0 0 0</pose>
+          <mass>0.045</mass>
+          <inertia>
+            <ixx>4.014375e-05</ixx>
+            <iyy>4.621875e-05</iyy>
+            <izz>1.5794999999999997e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/left_active.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.94 0.42 0.09 1</ambient>
+            <diffuse>0.94 0.42 0.09 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>-0.014 0 -0.036 0 0.35 0</pose>
+          <geometry>
+            <box>
+              <size>0.026 0.034 0.077</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <link name="right_active">
+        <pose>-0.064952 -0.095 0.0375 0 0 0</pose>
+        <inertial>
+          <pose>-0.014 0 -0.036 0 0 0</pose>
+          <mass>0.045</mass>
+          <inertia>
+            <ixx>4.014375e-05</ixx>
+            <iyy>4.621875e-05</iyy>
+            <izz>1.5794999999999997e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/right_active.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.94 0.42 0.09 1</ambient>
+            <diffuse>0.94 0.42 0.09 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>-0.014 0 -0.036 0 0.35 0</pose>
+          <geometry>
+            <box>
+              <size>0.026 0.034 0.077</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <link name="left_passive">
+        <pose>0 0.095 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.035 0 -0.04 0 0 0</pose>
+          <mass>0.035</mass>
+          <inertia>
+            <ixx>3.2946666666666674e-05</ixx>
+            <iyy>5.279166666666667e-05</iyy>
+            <izz>2.7405e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/left_passive.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.57 0.67 0.74 1</ambient>
+            <diffuse>0.57 0.67 0.74 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>-0.035 0 -0.04 0 0.717 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.034 0.106</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <link name="right_passive">
+        <pose>0 -0.095 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.035 0 -0.04 0 0 0</pose>
+          <mass>0.035</mass>
+          <inertia>
+            <ixx>3.2946666666666674e-05</ixx>
+            <iyy>5.279166666666667e-05</iyy>
+            <izz>2.7405e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/right_passive.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.57 0.67 0.74 1</ambient>
+            <diffuse>0.57 0.67 0.74 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>-0.035 0 -0.04 0 0.717 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.034 0.106</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <link name="left_calf">
+        <pose>-0.091325 0.095 -0.034843 0 0 0</pose>
+        <inertial>
+          <pose>0.06 0 -0.115 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0007317533333333333</ixx>
+            <iyy>0.0009456458333333333</iyy>
+            <izz>0.00028089916666666667</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/left_calf.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.18 0.48 0.54 1</ambient>
+            <diffuse>0.18 0.48 0.54 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>0.044 0 -0.0825 0 -0.491 0</pose>
+          <geometry>
+            <box>
+              <size>0.033 0.038 0.187</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="c1">
+          <pose>0.08826 0 -0.16505 1.570796327 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.031</radius>
+              <length>0.046</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <link name="right_calf">
+        <pose>-0.091325 -0.095 -0.034843 0 0 0</pose>
+        <inertial>
+          <pose>0.06 0 -0.115 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0007317533333333333</ixx>
+            <iyy>0.0009456458333333333</iyy>
+            <izz>0.00028089916666666667</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/right_calf.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.18 0.48 0.54 1</ambient>
+            <diffuse>0.18 0.48 0.54 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>0.044 0 -0.0825 0 -0.491 0</pose>
+          <geometry>
+            <box>
+              <size>0.033 0.038 0.187</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="c1">
+          <pose>0.08826 0 -0.16505 1.570796327 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.031</radius>
+              <length>0.046</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <link name="left_wheel">
+        <pose>-0.003065 0.123 -0.199897 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.105</mass>
+          <inertia>
+            <ixx>0.00014585156249999999</ixx>
+            <iyy>0.000275953125</iyy>
+            <izz>0.00014585156249999999</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/left_wheel.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.09 0.1 0.12 1</ambient>
+            <diffuse>0.09 0.1 0.12 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>0 0 0 1.570796327 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0725</radius>
+              <length>0.03</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <link name="right_wheel">
+        <pose>-0.003065 -0.123 -0.199897 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.105</mass>
+          <inertia>
+            <ixx>0.00014585156249999999</ixx>
+            <iyy>0.000275953125</iyy>
+            <izz>0.00014585156249999999</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>meshes/right_wheel.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.09 0.1 0.12 1</ambient>
+            <diffuse>0.09 0.1 0.12 1</diffuse>
+          </material>
+        </visual>
+        <collision name="c0">
+          <pose>0 0 0 1.570796327 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0725</radius>
+              <length>0.03</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="left_hip" type="revolute">
+        <parent>base_link</parent>
+        <child>left_active</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0.5</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.12</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="right_hip" type="revolute">
+        <parent>base_link</parent>
+        <child>right_active</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0.5</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.12</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="left_follower" type="revolute">
+        <parent>base_link</parent>
+        <child>left_passive</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1</lower>
+            <upper>1</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.015</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="right_follower" type="revolute">
+        <parent>base_link</parent>
+        <child>right_passive</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1</lower>
+            <upper>1</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.015</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="left_knee" type="revolute">
+        <parent>left_active</parent>
+        <child>left_calf</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.5</lower>
+            <upper>1.5</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.015</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="right_knee" type="revolute">
+        <parent>right_active</parent>
+        <child>right_calf</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.5</lower>
+            <upper>1.5</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.015</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="left_wheel_joint" type="revolute">
+        <parent>left_calf</parent>
+        <child>left_wheel</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>2</effort>
+            <velocity>40</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.003</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="right_wheel_joint" type="revolute">
+        <parent>right_calf</parent>
+        <child>right_wheel</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>2</effort>
+            <velocity>40</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.003</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="left_closure" type="revolute">
+        <parent>left_passive</parent>
+        <child>left_calf</child>
+        <pose>0.021671 0 -0.045059 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.5</lower>
+            <upper>1.5</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.015</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="right_closure" type="revolute">
+        <parent>right_passive</parent>
+        <child>right_calf</child>
+        <pose>0.021671 0 -0.045059 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.5</lower>
+            <upper>1.5</upper>
+            <effort>5</effort>
+            <velocity>8</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.015</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>left_hip</joint_name>
+        <topic>/biped/left_hip</topic>
+        <p_gain>30</p_gain>
+        <d_gain>1</d_gain>
+        <i_gain>0</i_gain>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>right_hip</joint_name>
+        <topic>/biped/right_hip</topic>
+        <p_gain>30</p_gain>
+        <d_gain>1</d_gain>
+        <i_gain>0</i_gain>
+        <cmd_max>5</cmd_max>
+        <cmd_min>-5</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>left_wheel_joint</joint_name>
+        <topic>/biped/left_wheel</topic>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>right_wheel_joint</joint_name>
+        <topic>/biped/right_wheel</topic>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+    </model>
+  </world>
+</sdf>

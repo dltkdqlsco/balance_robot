@@ -1,0 +1,41 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Pixi
+.pixi/*
+!.pixi/config.toml
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# CMake and native build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.o
+*.obj.tmp
+
+# Simulator logs and Octave recovery files
+MUJOCO_LOG.TXT
+*.log
+octave-workspace
+.octave_hist
+*.m~
+
+# Editor and OS files
+.idea/
+.vs/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

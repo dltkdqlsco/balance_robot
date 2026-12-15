@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="biped">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.01 0 0.033" />
+      <mass value="1.15" />
+      <inertia ixx="0.004034583333333333" iyy="0.006516666666666666" izz="0.006794583333333332" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/base_link.stl" />
+      </geometry>
+      <material name="paint0">
+        <color rgba="0.23 0.32 0.42 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01 0 0.033" rpy="0 0 0" />
+      <geometry>
+        <box size="0.22 0.15 0.14" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_active">
+    <inertial>
+      <origin xyz="-0.014 0 -0.036" />
+      <mass value="0.045" />
+      <inertia ixx="4.014375e-05" iyy="4.621875e-05" izz="1.5794999999999997e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_active.stl" />
+      </geometry>
+      <material name="paint1">
+        <color rgba="0.94 0.42 0.09 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.014 0 -0.036" rpy="0 0.35 0" />
+      <geometry>
+        <box size="0.026 0.034 0.077" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_active">
+    <inertial>
+      <origin xyz="-0.014 0 -0.036" />
+      <mass value="0.045" />
+      <inertia ixx="4.014375e-05" iyy="4.621875e-05" izz="1.5794999999999997e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_active.stl" />
+      </geometry>
+      <material name="paint2">
+        <color rgba="0.94 0.42 0.09 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.014 0 -0.036" rpy="0 0.35 0" />
+      <geometry>
+        <box size="0.026 0.034 0.077" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_passive">
+    <inertial>
+      <origin xyz="-0.035 0 -0.04" />
+      <mass value="0.035" />
+      <inertia ixx="3.2946666666666674e-05" iyy="5.279166666666667e-05" izz="2.7405e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_passive.stl" />
+      </geometry>
+      <material name="paint3">
+        <color rgba="0.57 0.67 0.74 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.035 0 -0.04" rpy="0 0.717 0" />
+      <geometry>
+        <box size="0.024 0.034 0.106" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_passive">
+    <inertial>
+      <origin xyz="-0.035 0 -0.04" />
+      <mass value="0.035" />
+      <inertia ixx="3.2946666666666674e-05" iyy="5.279166666666667e-05" izz="2.7405e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_passive.stl" />
+      </geometry>
+      <material name="paint4">
+        <color rgba="0.57 0.67 0.74 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.035 0 -0.04" rpy="0 0.717 0" />
+      <geometry>
+        <box size="0.024 0.034 0.106" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_calf">
+    <inertial>
+      <origin xyz="0.06 0 -0.115" />
+      <mass value="0.19" />
+      <inertia ixx="0.0007317533333333333" iyy="0.0009456458333333333" izz="0.00028089916666666667" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_calf.stl" />
+      </geometry>
+      <material name="paint5">
+        <color rgba="0.18 0.48 0.54 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.044 0 -0.0825" rpy="0 -0.491 0" />
+      <geometry>
+        <box size="0.033 0.038 0.187" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.08826 0 -0.16505" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.031" length="0.046" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_calf">
+    <inertial>
+      <origin xyz="0.06 0 -0.115" />
+      <mass value="0.19" />
+      <inertia ixx="0.0007317533333333333" iyy="0.0009456458333333333" izz="0.00028089916666666667" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_calf.stl" />
+      </geometry>
+      <material name="paint6">
+        <color rgba="0.18 0.48 0.54 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.044 0 -0.0825" rpy="0 -0.491 0" />
+      <geometry>
+        <box size="0.033 0.038 0.187" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.08826 0 -0.16505" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.031" length="0.046" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.105" />
+      <inertia ixx="0.00014585156249999999" iyy="0.000275953125" izz="0.00014585156249999999" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_wheel.stl" />
+      </geometry>
+      <material name="paint7">
+        <color rgba="0.09 0.1 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.0725" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.105" />
+      <inertia ixx="0.00014585156249999999" iyy="0.000275953125" izz="0.00014585156249999999" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_wheel.stl" />
+      </geometry>
+      <material name="paint8">
+        <color rgba="0.09 0.1 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.0725" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip" type="fixed">
+    <parent link="base_link" />
+    <child link="left_active" />
+    <origin xyz="-0.064952 0.095 0.0375" />
+  </joint>
+  <joint name="right_hip" type="fixed">
+    <parent link="base_link" />
+    <child link="right_active" />
+    <origin xyz="-0.064952 -0.095 0.0375" />
+  </joint>
+  <joint name="left_follower" type="fixed">
+    <parent link="base_link" />
+    <child link="left_passive" />
+    <origin xyz="0 0.095 0" />
+  </joint>
+  <joint name="right_follower" type="fixed">
+    <parent link="base_link" />
+    <child link="right_passive" />
+    <origin xyz="0 -0.095 0" />
+  </joint>
+  <joint name="left_knee" type="fixed">
+    <parent link="left_active" />
+    <child link="left_calf" />
+    <origin xyz="-0.026373 0 -0.072343" />
+  </joint>
+  <joint name="right_knee" type="fixed">
+    <parent link="right_active" />
+    <child link="right_calf" />
+    <origin xyz="-0.026373 0 -0.072343" />
+  </joint>
+  <joint name="left_wheel" type="continuous">
+    <parent link="left_calf" />
+    <child link="left_wheel" />
+    <origin xyz="0.08826 0.028 -0.165054" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="40" />
+    <dynamics damping="0.003" />
+  </joint>
+  <joint name="right_wheel" type="continuous">
+    <parent link="right_calf" />
+    <child link="right_wheel" />
+    <origin xyz="0.08826 -0.028 -0.165054" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="40" />
+    <dynamics damping="0.003" />
+  </joint>
+</robot>

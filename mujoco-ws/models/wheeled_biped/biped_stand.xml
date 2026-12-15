@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="wheeled_biped_stand">
+  <!-- CAD meshes and approximate dynamics from corrected stand.sdf. Fixed base for initial inspection. -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
+  <visual>
+    <headlight ambient="0.55 0.55 0.55" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" />
+    <global azimuth="135" elevation="-20" />
+    <rgba haze="0.8 0.85 0.9 1" />
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.75 0.82 0.9" rgb2="0.95 0.95 0.95" width="256" height="256" />
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.72 0.74 0.77" rgb2="0.85 0.87 0.89" width="256" height="256" />
+    <material name="floor_mat" texture="floor_tex" texrepeat="8 8" texuniform="true" reflectance="0" />
+    <mesh name="base_link_mesh" file="base_link.stl" />
+    <mesh name="left_active_mesh" file="left_active.stl" />
+    <mesh name="right_active_mesh" file="right_active.stl" />
+    <mesh name="left_passive_mesh" file="left_passive.stl" />
+    <mesh name="right_passive_mesh" file="right_passive.stl" />
+    <mesh name="left_calf_mesh" file="left_calf.stl" />
+    <mesh name="right_calf_mesh" file="right_calf.stl" />
+    <mesh name="left_wheel_mesh" file="left_wheel.stl" />
+    <mesh name="right_wheel_mesh" file="right_wheel.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0 -2 3" dir="0 0.5 -1" directional="true" diffuse="0.8 0.8 0.8" castshadow="false" />
+    <geom name="floor" type="plane" size="2 2 0.1" material="floor_mat" contype="1" conaffinity="2" friction="1 0.005 0.0001" />
+    <body name="base_link" pos="0 0 0.4">
+      <inertial pos="0.01 0 0.033" quat="1 0 0 0" mass="1.15" diaginertia="0.004034583333333333 0.006516666666666666 0.006794583333333332" />
+      <geom name="base_link_visual" type="mesh" mesh="base_link_mesh" rgba="0.23 0.32 0.42 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+      <geom name="base_link_c0" type="box" size="0.11 0.075 0.07" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0.01 0 0.033" quat="1 0 0 0" />
+      <body name="left_active" pos="-0.064952 0.095 0.0375">
+        <inertial pos="-0.014 0 -0.036" quat="1 0 0 0" mass="0.045" diaginertia="4.014375e-05 4.621875e-05 1.5794999999999997e-05" />
+        <joint name="left_hip" type="hinge" axis="0 1 0" damping="0.12" range="-0.5 0.5" />
+        <geom name="left_active_visual" type="mesh" mesh="left_active_mesh" rgba="0.94 0.42 0.09 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="left_active_c0" type="box" size="0.013 0.017 0.0385" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="-0.014 0 -0.036" quat="0.984726538905 0 0.174108137594 0" />
+        <body name="left_calf" pos="-0.026373 0 -0.072343">
+          <inertial pos="0.06 0 -0.115" quat="1 0 0 0" mass="0.19" diaginertia="0.0007317533333333333 0.0009456458333333333 0.00028089916666666667" />
+          <joint name="left_knee" type="hinge" axis="0 1 0" damping="0.015" range="-1.5 1.5" />
+          <geom name="left_calf_visual" type="mesh" mesh="left_calf_mesh" rgba="0.18 0.48 0.54 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="left_calf_c0" type="box" size="0.0165 0.019 0.0935" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0.044 0 -0.0825" quat="0.970015925548 0 -0.243041363111 0" />
+          <geom name="left_calf_c1" type="cylinder" size="0.031 0.023" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0.08826 0 -0.16505" quat="0.707106781114 0.707106781259 0 0" />
+          <body name="left_wheel" pos="0.08826 0.028 -0.165054">
+            <inertial pos="0 0 0" quat="1 0 0 0" mass="0.105" diaginertia="0.00014585156249999999 0.000275953125 0.00014585156249999999" />
+            <joint name="left_wheel_joint" type="hinge" axis="0 1 0" damping="0.003" limited="false" />
+            <geom name="left_wheel_visual" type="mesh" mesh="left_wheel_mesh" rgba="0.09 0.1 0.12 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <geom name="left_wheel_c0" type="cylinder" size="0.0725 0.015" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0 0 0" quat="0.707106781114 0.707106781259 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="right_active" pos="-0.064952 -0.095 0.0375">
+        <inertial pos="-0.014 0 -0.036" quat="1 0 0 0" mass="0.045" diaginertia="4.014375e-05 4.621875e-05 1.5794999999999997e-05" />
+        <joint name="right_hip" type="hinge" axis="0 1 0" damping="0.12" range="-0.5 0.5" />
+        <geom name="right_active_visual" type="mesh" mesh="right_active_mesh" rgba="0.94 0.42 0.09 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="right_active_c0" type="box" size="0.013 0.017 0.0385" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="-0.014 0 -0.036" quat="0.984726538905 0 0.174108137594 0" />
+        <body name="right_calf" pos="-0.026373 0 -0.072343">
+          <inertial pos="0.06 0 -0.115" quat="1 0 0 0" mass="0.19" diaginertia="0.0007317533333333333 0.0009456458333333333 0.00028089916666666667" />
+          <joint name="right_knee" type="hinge" axis="0 1 0" damping="0.015" range="-1.5 1.5" />
+          <geom name="right_calf_visual" type="mesh" mesh="right_calf_mesh" rgba="0.18 0.48 0.54 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="right_calf_c0" type="box" size="0.0165 0.019 0.0935" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0.044 0 -0.0825" quat="0.970015925548 0 -0.243041363111 0" />
+          <geom name="right_calf_c1" type="cylinder" size="0.031 0.023" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0.08826 0 -0.16505" quat="0.707106781114 0.707106781259 0 0" />
+          <body name="right_wheel" pos="0.08826 -0.028 -0.165054">
+            <inertial pos="0 0 0" quat="1 0 0 0" mass="0.105" diaginertia="0.00014585156249999999 0.000275953125 0.00014585156249999999" />
+            <joint name="right_wheel_joint" type="hinge" axis="0 1 0" damping="0.003" limited="false" />
+            <geom name="right_wheel_visual" type="mesh" mesh="right_wheel_mesh" rgba="0.09 0.1 0.12 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <geom name="right_wheel_c0" type="cylinder" size="0.0725 0.015" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0 0 0" quat="0.707106781114 0.707106781259 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="left_passive" pos="0 0.095 0">
+        <inertial pos="-0.035 0 -0.04" quat="1 0 0 0" mass="0.035" diaginertia="3.2946666666666674e-05 5.279166666666667e-05 2.7405e-05" />
+        <joint name="left_follower" type="hinge" axis="0 1 0" damping="0.015" range="-1 1" />
+        <geom name="left_passive_visual" type="mesh" mesh="left_passive_mesh" rgba="0.57 0.67 0.74 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="left_passive_c0" type="box" size="0.012 0.017 0.053" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="-0.035 0 -0.04" quat="0.936424181946 0 0.350869992258 0" />
+      </body>
+      <body name="right_passive" pos="0 -0.095 0">
+        <inertial pos="-0.035 0 -0.04" quat="1 0 0 0" mass="0.035" diaginertia="3.2946666666666674e-05 5.279166666666667e-05 2.7405e-05" />
+        <joint name="right_follower" type="hinge" axis="0 1 0" damping="0.015" range="-1 1" />
+        <geom name="right_passive_visual" type="mesh" mesh="right_passive_mesh" rgba="0.57 0.67 0.74 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="right_passive_c0" type="box" size="0.012 0.017 0.053" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="-0.035 0 -0.04" quat="0.936424181946 0 0.350869992258 0" />
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <connect name="left_closure" body1="left_passive" body2="left_calf" anchor="-0.069654 0 -0.079902" />
+    <connect name="right_closure" body1="right_passive" body2="right_calf" anchor="-0.069654 0 -0.079902" />
+  </equality>
+  <actuator>
+    <position name="left_hip_servo" joint="left_hip" kp="30" kv="1" ctrlrange="-0.5 0.5" forcerange="-5 5" />
+    <motor name="left_wheel_motor" joint="left_wheel_joint" gear="1" ctrlrange="-2 2" />
+    <position name="right_hip_servo" joint="right_hip" kp="30" kv="1" ctrlrange="-0.5 0.5" forcerange="-5 5" />
+    <motor name="right_wheel_motor" joint="right_wheel_joint" gear="1" ctrlrange="-2 2" />
+  </actuator>
+</mujoco>
