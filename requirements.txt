@@ -1,0 +1,5 @@
+# Python interpreter: 3.11.7 (see .python-version).
+# Non-pip tools: GNU Octave 11.3.0 and its control package; see README.md.
+# MuJoCo installs its viewer and other runtime dependencies automatically.
+mujoco==4.1.0
+numpy==2.2.6
