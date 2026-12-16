@@ -26,6 +26,7 @@
     <light pos="0 -2 3" dir="0 0.5 -1" directional="true" diffuse="0.8 0.8 0.8" castshadow="false" />
     <geom name="floor" type="plane" size="2 2 0.1" material="floor_mat" contype="1" conaffinity="2" friction="1 0.005 0.0001" />
     <body name="base_link" pos="0 0 0.4">
+      <site name="imu_site" pos="0 0 0" quat="1 0 0 0" size="0.01" rgba="1 0 0 1"/>
       <inertial pos="0.01 0 0.033" quat="1 0 0 0" mass="1.15" diaginertia="0.004034583333333333 0.006516666666666666 0.006794583333333332" />
       <geom name="base_link_visual" type="mesh" mesh="base_link_mesh" rgba="0.23 0.32 0.42 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
       <geom name="base_link_c0" type="box" size="0.11 0.075 0.07" group="3" rgba="0.8 0.3 0.2 0.25" contype="2" conaffinity="1" pos="0.01 0 0.033" quat="1 0 0 0" />
@@ -91,4 +92,13 @@
     <position name="right_hip_servo" joint="right_hip" kp="30" kv="1" ctrlrange="-0.5 0.5" forcerange="-5 5" />
     <motor name="right_wheel_motor" joint="right_wheel_joint" gear="1" ctrlrange="-2 2" />
   </actuator>
+  <sensor>
+    <accelerometer name="imu_accel" site="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <jointpos name="left_encoder_pos" joint="left_wheel_joint"/>
+    <jointvel name="left_encoder_vel" joint="left_wheel_joint"/>
+    <!-- Right Wheel Encoder -->
+    <jointpos name="right_encoder_pos" joint="right_wheel_joint"/>
+    <jointvel name="right_encoder_vel" joint="right_wheel_joint"/>
+  </sensor>
 </mujoco>
