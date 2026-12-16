@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="wheeled_biped_free">
-  <!-- CAD meshes and approximate dynamics from corrected stand.sdf. Fixed base for initial inspection. -->
   <compiler angle="radian" meshdir="meshes" autolimits="true" />
   <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
   <visual>
@@ -25,7 +24,7 @@
   <worldbody>
     <light pos="0 -2 3" dir="0 0.5 -1" directional="true" diffuse="0.8 0.8 0.8" castshadow="false" />
     <geom name="floor" type="plane" size="2 2 0.1" material="floor_mat" contype="1" conaffinity="2" friction="1 0.005 0.0001" />
-    <body name="base_link" pos="0 0 0.4">
+    <body name="base_link" pos="0 0 0.275">
       <freejoint name="base_free_joint"/>
       <site name="imu_site" pos="0 0 0" quat="1 0 0 0" size="0.01" rgba="1 0 0 1"/>
       <inertial pos="0.01 0 0.033" quat="1 0 0 0" mass="1.15" diaginertia="0.004034583333333333 0.006516666666666666 0.006794583333333332" />
