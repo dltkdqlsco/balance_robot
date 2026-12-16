@@ -39,3 +39,9 @@ octave-workspace
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# macOS
+.DS_Store
+
+# Octave
+octave-workspace
