@@ -73,6 +73,9 @@ def get_state():
 LEFT_TORQUE = 0.1
 RIGHT_TORQUE = 0.1
 
+# -1.0으로 초기화한 이유
+# 뒤에 작성된 조건문이 data.time - last_print_time >= 0.5 이므로,
+# 처음부터 데이터를 확인하기 위해 -1.0으로 초기화한 것이야.
 last_print_time = -1.0
 
 # 7. MuJoCo GUI 실행
@@ -80,8 +83,11 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
     while viewer.is_running():
 
+        # 의미 : 현실 세계에서 측정한 시간
+        # 사용 목적 : 실행 시간 측정, 실행 속도 조절
         step_start = time.perf_counter()
 
+        # ===== mujoco 실행시키기 위한 핵심 코드 =====
         # 8. 모터 토크 전달
         data.ctrl[left_motor_id] = LEFT_TORQUE
         data.ctrl[right_motor_id] = RIGHT_TORQUE
@@ -91,8 +97,11 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
         # 10. 상태 벡터 생성
         state = get_state()
+        # ======================================
 
         # 11. 상태 벡터 출력
+        # data.time : 시뮬레이션 시간
+        # 사용 목적 : 일정 시간 간격으로 상태 벡터 출력
         if data.time - last_print_time >= 0.5:
 
             print(f"\nTime: {data.time:.2f}s")
