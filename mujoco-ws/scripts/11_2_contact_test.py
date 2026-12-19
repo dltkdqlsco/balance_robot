@@ -30,6 +30,8 @@ LEFT_TORQUE = 0.1
 RIGHT_TORQUE = 0.1
 
 # 접촉력 데이터를 저장할 배열
+# 접촉력(Contact Force) 데이터를 구하는 이유는
+# 바퀴와 지면 사이에 실제로 어떤 힘이 얼마나 작용하고 있는지 확인하기 위해서야.
 contact_force = np.zeros(6)
 
 last_print_time = -1.0
@@ -66,6 +68,9 @@ def inspect_contacts():
         normal_force = contact_force[0]
 
         # 접선 방향 마찰력
+        # math.hypot는 여러 성분을 합쳐 벡터의 크기(길이)를 구하는 Python 수학 함수
+        # 예를 들어, 2차원에서 벡터 (x, y)의 크기는 sqrt(x^2 + y^2)로 계산되는데, math.hypot(x, y)는 이 계산을 수행해 줌
+        # sqrt를 안쓰고 hypot를 쓰는 이유는, hypot는 오버플로우나 언더플로우를 방지하면서 더 안정적으로 계산할 수 있기 때문이야.
         friction_force = math.hypot(contact_force[1], contact_force[2])
 
         print(f"Contact {i} | " f"{geom1_name} <-> {geom2_name}")
