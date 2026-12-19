@@ -2,6 +2,7 @@ import mujoco
 import mujoco.viewer
 from pathlib import Path
 
+# commit test
 # 1. 로봇 모델 파일 경로
 MODEL_PATH = (
     Path(__file__).resolve().parent.parent
