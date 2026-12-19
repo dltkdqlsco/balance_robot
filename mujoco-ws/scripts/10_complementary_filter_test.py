@@ -22,6 +22,7 @@ ALPHA = 0.98
 DT = model.opt.timestep
 
 # 3. 좌우 모터 ID 확인
+# mujoco를 실행시킬 때 모터 토크를 전달하기 위해 actuator ID를 확인해야 함
 left_motor_id = model.actuator("left_wheel_motor").id
 right_motor_id = model.actuator("right_wheel_motor").id
 
@@ -62,6 +63,9 @@ class ComplementaryFilter:
             self.angle = accel_angle
             self.gyro_angle = accel_angle
 
+            # 초기 각도가 다 같은 값인 이유?
+            # 자이로스코프는 각속도를 측정하는 센서이기 때문에 처음 로봇이 얼마나 기울어져 있는지 알 수 없다
+            # 따라서 처음에는 가속도계 기반 각도를 초기 각도로 설정하고, 이후에는 자이로스코프 데이터를 적분하여 각도를 추정한다
             return self.angle, accel_angle, self.gyro_angle
 
         # 자이로스코프 단독 각도 적분
